@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A short presentation explaining My Money, a student-focused budgeting website.">
+<title>My Money | The Idea Behind the Website</title>
+<style>
+:root{
+  --bg:#f5f7f5;--paper:#fff;--ink:#202a25;--muted:#68756e;
+  --green:#315c4b;--green2:#e8f0eb;--line:#e1e8e3;--gold:#e6b95c;
+  --shadow:0 16px 45px rgba(33,55,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:28px 22px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:54px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.6px;color:var(--green)}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap}
+a{color:var(--green);text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center;padding:30px 0 62px}
+.eyebrow{color:var(--green);font-weight:800;font-size:12px;letter-spacing:1.8px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-2.8px;margin:15px 0 20px}
+h1 span{color:var(--green)}
+.lead{font-size:19px;color:var(--muted);max-width:620px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-block;border-radius:10px;padding:12px 17px;background:var(--green);color:white;font-weight:750}
+.btn.secondary{background:white;color:var(--green);border:1px solid var(--line)}
+.mock{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);transform:rotate(1deg)}
+.mock-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.mock-label{font-size:13px;color:var(--muted);margin-top:24px}
+.mock-number{font-size:48px;line-height:1.2;font-weight:850;color:var(--green);letter-spacing:-2px}
+.mock-note{font-size:13px;color:var(--muted)}
+.mock-breakdown{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.mock-row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.pill{display:inline-block;background:var(--green2);color:var(--green);font-size:11px;font-weight:800;border-radius:99px;padding:5px 9px}
+section{margin-top:22px}
+.section-head{max-width:690px;margin-bottom:22px}
+h2{font-size:clamp(27px,4vw,37px);letter-spacing:-1.1px;line-height:1.15;margin:8px 0 10px}
+.section-head p,.muted{color:var(--muted)}
+.problem{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:24px}
+.panel h3{margin:8px 0;font-size:20px}
+.icon{width:38px;height:38px;border-radius:11px;background:var(--green2);display:grid;place-items:center;color:var(--green);font-size:20px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.feature h3{font-size:17px;margin:12px 0 5px}
+.feature p{font-size:14px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}
+.step{padding:20px;border-radius:15px;background:var(--green2)}
+.step:before{counter-increment:step;content:"0" counter(step);font-size:12px;font-weight:850;color:var(--green);letter-spacing:1px}
+.step h3{margin:8px 0 4px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+.callout{background:var(--green);color:white;border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:40px}
+.callout p{color:#e0ebe4;margin:6px 0 0;max-width:650px}
+.callout .btn{background:white;color:var(--green);white-space:nowrap}
+.script{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:24px;margin-top:20px}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.script h3{margin:0;font-size:20px}
+.script p{color:var(--muted);margin-bottom:0}
+.copy{border:1px solid var(--line);background:var(--green2);color:var(--green);font:inherit;font-weight:750;padding:9px 13px;border-radius:9px;cursor:pointer}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+@media(max-width:760px){nav{margin-bottom:25px}.hero{grid-template-columns:1fr;padding:20px 0 40px}.mock{transform:none}.feature-grid{grid-template-columns:1fr 1fr}.callout{grid-template-columns:1fr}.problem{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:20px 15px 45px}.navlinks{gap:10px;font-size:13px}.feature-grid,.steps{grid-template-columns:1fr}h1{letter-spacing:-1.8px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.navlinks,.hero-actions,.copy{display:none}.hero{padding:10px 0 25px}.mock{box-shadow:none}.panel,.feature,.script{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">MY MONEY</div>
+    <div class="navlinks">
+      <a href="#why">Why I made it</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#presentation">2-minute talk</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A student-focused budgeting tool</div>
+        <h1>Know what you can spend. <span>Feel more in control.</span></h1>
+        <p class="lead">My Money is a simple budgeting website designed to help college students understand what money is available between paychecks—after bills and savings are accounted for.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#features">Explore the features</a>
+          <a class="btn secondary" href="#presentation">View my presentation</a>
+        </div>
+      </div>
+      <div class="mock" aria-label="Illustration of the safe-to-spend dashboard">
+        <div class="mock-top"><strong>My Money · Plan</strong><span class="pill">Example dashboard</span></div>
+        <div class="mock-label">SAFE TO SPEND UNTIL PAYDAY</div>
+        <div class="mock-number">$425.00</div>
+        <div class="mock-note">An example of the amount remaining after planned bills and savings.</div>
+        <div class="mock-breakdown">
+          <div class="mock-row"><span>Checking balance</span><strong>$900.00</strong></div>
+          <div class="mock-row"><span>Bills due before payday</span><strong>−$350.00</strong></div>
+          <div class="mock-row"><span>Set aside for savings</span><strong>−$125.00</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="why">
+      <div class="section-head">
+        <div class="eyebrow">The problem and the idea</div>
+        <h2>Why I wanted to build it as a college student</h2>
+        <p>Managing money can be challenging when income, expenses, and paydays do not always line up neatly.</p>
+      </div>
+      <div class="problem">
+        <article class="panel">
+          <div class="icon">?</div>
+          <h3>The problem</h3>
+          <p class="muted">As a college student, it can be difficult to tell how much money is actually safe to spend. Looking at a bank balance alone does not show which bills are coming up or how much should be saved before the next paycheck.</p>
+        </article>
+        <article class="panel">
+          <div class="icon">✓</div>
+          <h3>The solution</h3>
+          <p class="muted">I wanted one straightforward place to enter a paycheck, balance, bills, and savings goal—and see a clear estimate of what is left until payday, without needing a complicated budgeting system.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div class="eyebrow">What the website does</div>
+        <h2>Everything in one simple place</h2>
+        <p>My Money has two main areas: planning ahead and reviewing spending.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="icon">＄</div><h3>Safe-to-spend amount</h3><p>Uses the current checking balance, bills due before payday, and planned savings to estimate what remains.</p></article>
+        <article class="feature"><div class="icon">↻</div><h3>Paycheck planning</h3><p>Enter take-home pay, pay frequency, next payday, and today's checking balance.</p></article>
+        <article class="feature"><div class="icon">▤</div><h3>Monthly bills</h3><p>Add bills, amounts, and due dates so upcoming expenses can be included in the plan.</p></article>
+        <article class="feature"><div class="icon">◎</div><h3>Savings goal</h3><p>Set a goal, track deposits, and see how much to save per paycheck to reach a target date.</p></article>
+        <article class="feature"><div class="icon">▥</div><h3>Spending tracker</h3><p>Review spending by category and month. Import CSV or text-based PDF statements, then check transactions before adding them.</p></article>
+        <article class="feature"><div class="icon">⌂</div><h3>Privacy and backups</h3><p>Data is stored in the browser on the device. Export a backup to keep a copy or move it to another device.</p></article>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>Three simple steps</h2>
+      </div>
+      <div class="steps">
+        <article class="step"><h3>Enter your numbers</h3><p>Add your take-home pay, checking balance, payday, bills, and savings contribution.</p></article>
+        <article class="step"><h3>See your plan</h3><p>The website subtracts bills due before payday and the amount set aside for savings from your current balance.</p></article>
+        <article class="step"><h3>Review your spending</h3><p>Use the Spending page to categorize transactions and understand where your money is going.</p></article>
+      </div>
+    </section>
+
+    <div class="callout">
+      <div><div class="eyebrow" style="color:#d6e7dc">The goal</div><h2 style="margin:7px 0 0">Less guessing. Better money habits.</h2><p>My Money is meant to make budgeting feel manageable, help students plan between paychecks, and build confidence around everyday spending decisions.</p></div>
+      <a class="btn" href="#presentation">Prepare to present</a>
+    </div>
+
+    <section id="presentation">
+      <div class="section-head">
+        <div class="eyebrow">Presentation notes</div>
+        <h2>Your 2-minute explanation</h2>
+        <p>Use this as a speaking guide. It is written to sound natural rather than like a formal product description.</p>
+      </div>
+      <div class="script">
+        <div class="script-head">
+          <h3>My Money — presentation script</h3>
+          <button class="copy" onclick="copyScript()">Copy script</button>
+        </div>
+        <p id="scriptText">The problem I wanted to focus on is how difficult it can be for college students to manage their money between paychecks. As a student, you might have money in your checking account, but that does not necessarily mean all of it is available to spend. You still have bills coming up, everyday expenses, and savings goals to think about. I wanted to create something that makes it easier to understand where your money needs to go.
+
+My solution is a budgeting website called My Money. The main purpose is to give users one clear number: how much they can safely spend until their next payday. To use it, you enter your take-home paycheck, how often you get paid, your next payday, and your current checking balance. You can also add monthly bills and set a savings goal. The website calculates the bills due before payday and subtracts your planned savings from your balance to estimate what is left.
+
+There is also a Spending page where you can review transactions by category and month. You can import a CSV or text-based PDF bank statement, review the transactions, and then add the ones you want to track. The website also includes backup options, and the information stays in the browser on your device.
+
+I wanted this website to be simple and practical, rather than another complicated budgeting tool. My goal is to help college students spend more confidently, plan ahead, and build better financial habits.</p>
+      </div>
+    </section>
+  </main>
+  <footer>My Money · A student-focused budgeting website concept</footer>
+</div>
+<script>
+function copyScript(){
+  const text=document.getElementById('scriptText').innerText;
+  const btn=document.querySelector('.copy');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy script',1600)})
+      .catch(()=>fallbackCopy(text,btn));
+  }else fallbackCopy(text,btn);
+}
+function fallbackCopy(text,btn){
+  const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+  try{document.execCommand('copy');btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy script',1600)}
+  catch(e){btn.textContent='Select text to copy'}
+  area.remove();
+}
+</script>
+</body>
+</html>
